@@ -6,7 +6,6 @@ BareDesk is built with Swift Package Manager (Swift 5.9+, macOS 14+, AppKit) as 
 
 ## Install
 
-- [Website](https://chase5ws.com/baredesk/): What BareDesk does, how to install it, and FAQ.
 - [Download BareDesk 0.1.0 (.dmg)](https://github.com/chase5ws/baredesk/releases/download/v0.1.0/BareDesk-0.1.0.dmg): Universal installer for macOS 14 or later. Not notarized; allow it in System Settings > Privacy & Security on first launch.
 
 ## Documentation
