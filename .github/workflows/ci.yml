@@ -22,3 +22,8 @@ jobs:
 
       - name: CLI tests
         run: bash scripts/test-cli.sh
+
+      - name: Package app and DMG
+        run: |
+          bash scripts/build-app.sh
+          bash scripts/make-dmg.sh

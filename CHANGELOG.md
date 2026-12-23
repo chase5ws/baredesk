@@ -10,5 +10,6 @@ All notable changes to BareDesk are documented in this file.
 - Shared state backup via UserDefaults suite `io.github.chase5ws.baredesk.state` with environment overrides (`BAREDESK_WM_DOMAIN`, `BAREDESK_DOCK_DOMAIN`, `BAREDESK_STATE_SUITE`).
 - Isolated unit test suite (`BareDeskCoreTests`) and CLI integration test script (`scripts/test-cli.sh`).
 - App bundle build script (`scripts/build-app.sh`) producing ad-hoc signed `BareDesk.app` and `BareDesk-0.1.0.zip`.
+- `.dmg` installer built by `scripts/make-dmg.sh`.
 - GitHub Actions CI workflow (`.github/workflows/ci.yml`).
 - Documentation (`README.md`, `README.zh-TW.md`, `AGENTS.md`, `llms.txt`, `CONTRIBUTING.md`).

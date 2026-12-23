@@ -22,9 +22,9 @@ Requires macOS 14 (Sonoma) or later.
 
 ### Download Prebuilt App
 
-1. Download `BareDesk-0.1.0.zip` from the [Releases](https://github.com/chase5ws/baredesk/releases) page.
-2. Unzip and move `BareDesk.app` to `/Applications`.
-3. Open `BareDesk.app`. Because the app is ad-hoc signed and not notarized by Apple, macOS may block the first launch; allow it in **System Settings > Privacy & Security**.
+1. Download [BareDesk-0.1.0.dmg](https://github.com/chase5ws/baredesk/releases/download/v0.1.0/BareDesk-0.1.0.dmg).
+2. Open it and drag **BareDesk** onto **Applications**.
+3. Open BareDesk from Applications. It lives in the menu bar, so no window or Dock icon appears. Because the app is ad-hoc signed and not notarized by Apple, macOS may block the first launch; allow it in **System Settings > Privacy & Security**.
 
 ### Build from Source
 
@@ -36,7 +36,7 @@ cd baredesk
 bash scripts/build-app.sh
 ```
 
-This produces `build/BareDesk.app` and `build/BareDesk-0.1.0.zip`.
+This produces `build/BareDesk.app` and `build/BareDesk-0.1.0.zip`. Run `bash scripts/make-dmg.sh` afterwards to create the `.dmg` installer.
 
 To run the CLI directly from the SwiftPM build:
 
