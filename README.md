@@ -1,6 +1,6 @@
 # BareDesk
 
-[Traditional Chinese (zh-TW)](README.zh-TW.md)
+[Website](https://chase5ws.com/os/baredesk/) | [Traditional Chinese (zh-TW)](README.zh-TW.md)
 
 Keep every display's desktop clean with one click from the macOS menu bar or CLI.
 
