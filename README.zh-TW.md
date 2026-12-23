@@ -22,9 +22,9 @@
 
 ### 下載預先編譯的 App
 
-1. 從 [Releases](https://github.com/chase5ws/baredesk/releases) 頁面下載 `BareDesk-0.1.0.zip`。
-2. 解壓縮後將 `BareDesk.app` 移至 `/Applications`。
-3. 開啟 `BareDesk.app`。由於此 App 採 ad-hoc 簽章且未經 Apple 公證，第一次開啟時 macOS 會攔截，請至「**系統設定 > 隱私權與安全性**」允許開啟。
+1. 下載 [BareDesk-0.1.0.dmg](https://github.com/chase5ws/baredesk/releases/download/v0.1.0/BareDesk-0.1.0.dmg)。
+2. 打開後，把 **BareDesk** 拖到 **Applications**。
+3. 從「應用程式」開啟 BareDesk。它只出現在選單列，不會有視窗或 Dock 圖示。由於此 App 採 ad-hoc 簽章且未經 Apple 公證，第一次開啟時 macOS 會攔截，請至「**系統設定 > 隱私權與安全性**」允許開啟。
 
 ### 自行編譯
 
