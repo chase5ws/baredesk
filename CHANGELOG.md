@@ -2,6 +2,15 @@
 
 All notable changes to BareDesk are documented in this file.
 
+## [0.2.0] - Unreleased
+
+### Added
+- BareDesk Dock, an optional replacement Dock based on ProperBar (MIT), in English and Traditional Chinese. It runs as a child process, so one set of permissions covers the whole app.
+- `BAREDESK_SIGN_IDENTITY` and `BAREDESK_KEYCHAIN` for signing with your own certificate.
+
+### Changed
+- Requires macOS 15 and Swift 6.
+
 ## [0.1.0] - 2026-12-23
 
 ### Added

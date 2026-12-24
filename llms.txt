@@ -2,7 +2,7 @@
 
 > A lightweight, zero-dependency macOS menu bar app and CLI that hides desktop icons, widgets, and the Dock across all displays with one click and restores previous settings cleanly.
 
-BareDesk is built with Swift Package Manager (Swift 5.9+, macOS 14+, AppKit) as a single binary: running without arguments launches the menu bar app, while passing subcommands runs the CLI (`status --json`, `clean on|off`, `dock hide|show`, `wallpaper remember|set <path>`).
+BareDesk is built with Swift Package Manager (Swift 6, macOS 15+, AppKit). The app also includes BareDesk Dock, an optional replacement Dock based on ProperBar (MIT). In the `baredesk` binary, running without arguments launches the menu bar app, while passing subcommands runs the CLI (`status --json`, `clean on|off`, `dock hide|show`, `wallpaper remember|set <path>`).
 
 ## Install
 

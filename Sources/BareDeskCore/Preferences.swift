@@ -2,7 +2,7 @@ import CoreFoundation
 import Foundation
 
 public enum BareDeskInfo {
-    public static let version = "0.1.0"
+    public static let version = "0.2.0"
     public static let bundleIdentifier = "io.github.chase5ws.baredesk"
     public static let defaultStateSuite = "io.github.chase5ws.baredesk.state"
     public static let defaultWindowManagerDomain = "com.apple.WindowManager"

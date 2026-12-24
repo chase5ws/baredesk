@@ -6,12 +6,15 @@ import UniformTypeIdentifiers
 final class MenuBarApp: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private let cleanDesktop = CleanDesktop()
     private let nativeDock = NativeDock()
+    private let dock = DockProcess(executable: (Bundle.main.executableURL ?? URL(fileURLWithPath: CommandLine.arguments[0]))
+        .deletingLastPathComponent().appendingPathComponent("baredesk-dock"))
     private var statusItem: NSStatusItem!
     private var menu: NSMenu!
 
     private var cleanDesktopItem: NSMenuItem!
     private var hideDockItem: NSMenuItem!
     private var launchAtLoginItem: NSMenuItem!
+    private var dockItem: NSMenuItem!
 
     static func run() {
         let app = NSApplication.shared
@@ -41,6 +44,11 @@ final class MenuBarApp: NSObject, NSApplicationDelegate, NSMenuDelegate {
         hideDockItem.target = self
         menu.addItem(hideDockItem)
 
+        dockItem = NSMenuItem(title: "BareDesk Dock", action: #selector(toggleDock), keyEquivalent: "")
+        dockItem.target = self
+        dockItem.isHidden = !dock.isAvailable
+        menu.addItem(dockItem)
+
         menu.addItem(.separator())
 
         let chooseWallpaperItem = NSMenuItem(title: "Choose Wallpaper…", action: #selector(chooseWallpaper), keyEquivalent: "")
@@ -66,7 +74,13 @@ final class MenuBarApp: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(quitItem)
 
         statusItem.menu = menu
+        dock.onChange = { [weak self] in self?.syncMenuStates() }
+        do { try dock.startIfEnabled() } catch { showAlert(title: "BareDesk Dock", message: error.localizedDescription) }
         syncMenuStates()
+    }
+
+    func applicationWillTerminate(_ notification: Notification) {
+        dock.stop()
     }
 
     func menuNeedsUpdate(_ menu: NSMenu) {
@@ -78,6 +92,7 @@ final class MenuBarApp: NSObject, NSApplicationDelegate, NSMenuDelegate {
         nativeDock.refresh()
         cleanDesktopItem.state = cleanDesktop.isOn ? .on : .off
         hideDockItem.state = nativeDock.isHidden ? .on : .off
+        dockItem.state = dock.isRunning ? .on : .off
         launchAtLoginItem.state = SMAppService.mainApp.status == .enabled ? .on : .off
     }
 
@@ -94,6 +109,11 @@ final class MenuBarApp: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if case .failure(let error) = nativeDock.setHidden(target) {
             showAlert(title: "Hide Dock", message: error.message)
         }
+        syncMenuStates()
+    }
+
+    @objc private func toggleDock() {
+        do { try dock.setEnabled(!dock.isRunning) } catch { showAlert(title: "BareDesk Dock", message: error.localizedDescription) }
         syncMenuStates()
     }
 

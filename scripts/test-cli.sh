@@ -4,6 +4,7 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 
+source scripts/env.sh
 swift build >/dev/null
 BIN="$(swift build --show-bin-path)/baredesk"
 
@@ -61,7 +62,7 @@ assert_exit() {
 }
 
 VERSION_OUT="$("$BIN" --version)"
-[[ "$VERSION_OUT" == "0.1.0" ]] || { echo "FAIL: unexpected version '$VERSION_OUT'" >&2; exit 1; }
+[[ "$VERSION_OUT" == "0.2.0" ]] || { echo "FAIL: unexpected version '$VERSION_OUT'" >&2; exit 1; }
 
 HELP_OUT="$("$BIN" --help)"
 [[ "$HELP_OUT" == *"Usage: baredesk"* ]] || { echo "FAIL: unexpected help output" >&2; exit 1; }
@@ -70,22 +71,22 @@ STATUS_OUT="$("$BIN" status)"
 [[ "$STATUS_OUT" == *"Clean Desktop: off"* ]] || { echo "FAIL: unexpected status output" >&2; exit 1; }
 
 JSON_INITIAL="$("$BIN" status --json)"
-assert_json "$JSON_INITIAL" "false" "false" "0.1.0"
+assert_json "$JSON_INITIAL" "false" "false" "0.2.0"
 
 "$BIN" clean on
-assert_json "$("$BIN" status --json)" "true" "false" "0.1.0"
+assert_json "$("$BIN" status --json)" "true" "false" "0.2.0"
 
 "$BIN" clean on
-assert_json "$("$BIN" status --json)" "true" "false" "0.1.0"
+assert_json "$("$BIN" status --json)" "true" "false" "0.2.0"
 
 "$BIN" clean off
-assert_json "$("$BIN" status --json)" "false" "false" "0.1.0"
+assert_json "$("$BIN" status --json)" "false" "false" "0.2.0"
 
 "$BIN" dock hide
-assert_json "$("$BIN" status --json)" "false" "true" "0.1.0"
+assert_json "$("$BIN" status --json)" "false" "true" "0.2.0"
 
 "$BIN" dock show
-assert_json "$("$BIN" status --json)" "false" "false" "0.1.0"
+assert_json "$("$BIN" status --json)" "false" "false" "0.2.0"
 
 assert_exit 1 wallpaper set "/nonexistent/baredesk-missing-${RUN_ID}.png"
 

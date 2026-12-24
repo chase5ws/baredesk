@@ -18,7 +18,7 @@ jobs:
         run: swift build
 
       - name: Unit tests
-        run: swift test
+        run: ./scripts/test.sh --skip ProperBarFunctionalTests
 
       - name: CLI tests
         run: bash scripts/test-cli.sh

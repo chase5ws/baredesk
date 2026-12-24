@@ -2,7 +2,7 @@
 
 [Website](https://chase5ws.com/os/baredesk/) | [Traditional Chinese (zh-TW)](README.zh-TW.md)
 
-Keep every display's desktop clean with one click from the macOS menu bar or CLI.
+A clean desktop and a better Dock for every display, from the macOS menu bar or CLI.
 
 ![BareDesk](docs/screenshot.png)
 
@@ -12,13 +12,14 @@ Keep every display's desktop clean with one click from the macOS menu bar or CLI
 | --- | --- |
 | Clean Desktop | Hides desktop icons and widgets across all displays, and restores your previous settings when turned off. |
 | Hide Dock | Moves the native macOS Dock out of the way using autohide with a long delay, and restores your previous Dock settings when turned off. |
+| BareDesk Dock | An optional replacement Dock on every display. The display you are using gets the full Dock; the others list only the apps open on them. Magnification, launcher, window previews, quick settings and a taskbar mode included. |
 | Wallpaper Memory | Remembers per-display wallpapers or applies a chosen image to all displays, re-applying them when Clean Desktop is enabled. |
-| Menu Bar & CLI | Single binary: launch with no arguments for the menu bar app, or pass subcommands for scripting and automation. |
+| Menu Bar & CLI | Launch with no arguments for the menu bar app, or pass subcommands for scripting and automation. |
 | Launch at Login | Optional login item support via `SMAppService`. |
 
 ## Installation
 
-Requires macOS 14 (Sonoma) or later.
+Requires macOS 15 (Sequoia) or later. Version 0.1.0 below is the last one for macOS 14 and does not include BareDesk Dock.
 
 ### Download Prebuilt App
 
@@ -28,7 +29,7 @@ Requires macOS 14 (Sonoma) or later.
 
 ### Build from Source
 
-Requires Swift 5.9+ (Xcode Command Line Tools).
+Requires Swift 6 (Xcode Command Line Tools).
 
 ```bash
 git clone https://github.com/chase5ws/baredesk.git
@@ -36,7 +37,7 @@ cd baredesk
 bash scripts/build-app.sh
 ```
 
-This produces `build/BareDesk.app` and `build/BareDesk-0.1.0.zip`. Run `bash scripts/make-dmg.sh` afterwards to create the `.dmg` installer.
+This produces `build/BareDesk.app` and `build/BareDesk-0.2.0.zip`. Run `bash scripts/make-dmg.sh` afterwards to create the `.dmg` installer.
 
 To run the CLI directly from the SwiftPM build:
 
@@ -44,6 +45,19 @@ To run the CLI directly from the SwiftPM build:
 swift build -c release
 .build/release/baredesk --help
 ```
+
+## BareDesk Dock
+
+![BareDesk Dock](docs/dock/dock.png)
+
+Turn on **BareDesk Dock** in the menu bar. It comes back when BareDesk opens and leaves with it, and the macOS Dock is restored on the way out.
+
+- **One permission.** The Dock runs as a child of BareDesk, so macOS counts them as one app. Allow **BareDesk** in **System Settings > Privacy & Security > Accessibility** to list and move windows, and in **Screen Recording** if you want window previews. The rest works without either.
+- **Coming from ProperBar?** Pins and settings are copied once on first launch.
+- **Embedding.** Another app can start `BareDesk.app/Contents/MacOS/baredesk-dock --hosted` as its child process; the Dock then uses that app's permissions and quits when it does.
+- Bluetooth power, display brightness, window lookup and screen locking use private macOS APIs. If a future macOS removes one, only that control disappears.
+
+BareDesk Dock is based on [ProperBar](https://github.com/manuelLandreau/proper-bar) by Manuel Landreau.
 
 ## CLI
 
@@ -129,11 +143,11 @@ baredesk status --json
 Output format:
 
 ```json
-{"clean":false,"dockHidden":false,"version":"0.1.0","wallpapers":0}
+{"clean":false,"dockHidden":false,"version":"0.2.0","wallpapers":0}
 ```
 
 Before changing a user's desktop or Dock settings, run `baredesk status --json` to inspect the current state. See [AGENTS.md](AGENTS.md) and [llms.txt](llms.txt) for build, test, and isolation details.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). BareDesk Dock includes code from ProperBar, also MIT: [LICENSES/ProperBar.txt](LICENSES/ProperBar.txt). BareDesk is an independent open-source project, not affiliated with Apple or ProperBar.

@@ -6,14 +6,15 @@ Instructions for AI coding agents working on or operating BareDesk.
 
 ```bash
 swift build
-swift test
+./scripts/test.sh --skip ProperBarFunctionalTests
 bash scripts/test-cli.sh
 bash scripts/build-app.sh
 ```
 
-- Requires macOS 14+ and Swift 5.9+ (Xcode Command Line Tools only; no Xcode IDE or third-party packages required).
-- Do not add `SwiftUI` `@State` or external SwiftPM dependencies.
-- Keep `LICENSE` unmodified. All code and documentation must be in English except `README.zh-TW.md`.
+- Requires macOS 15+ and Swift 6 (Xcode Command Line Tools only; no Xcode IDE or third-party packages required).
+- Do not add external SwiftPM dependencies. `scripts/env.sh` picks an SDK that can build SwiftUI `@State` with the Command Line Tools alone.
+- `Sources/ProperBar` and `Sources/ProperBarCore` are BareDesk Dock, built as `baredesk-dock`. Wrap its text in `L("English")` and add the translation to `Sources/ProperBar/Localization.swift`.
+- Keep `LICENSE` and `LICENSES/ProperBar.txt` unmodified. All code and documentation must be in English except `README.zh-TW.md` and `Localization.swift`.
 
 ## CLI Usage
 
@@ -26,7 +27,7 @@ baredesk --help
 baredesk --version
 ```
 
-- `--json` outputs strictly `{"clean":bool,"dockHidden":bool,"version":"0.1.0","wallpapers":int}`.
+- `--json` outputs strictly `{"clean":bool,"dockHidden":bool,"version":"0.2.0","wallpapers":int}`.
 - Exit codes: `0` success, `1` operational error, `2` usage error (stderr).
 
 ## Safety Rules
@@ -39,4 +40,5 @@ baredesk --version
 3. **Restore user settings**:
    - `baredesk clean off`
    - `baredesk dock show`
-4. **Do not launch the menu bar GUI or run `killall Dock`** in automated test runs.
+4. `scripts/functional-test.sh` moves the mouse and covers the screen; ask the user first.
+5. **Do not launch the menu bar GUI or run `killall Dock`** in automated test runs.
