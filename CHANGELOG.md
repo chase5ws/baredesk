@@ -7,7 +7,7 @@ All notable changes to Stilldesk (BareDesk until 2026-12-25) are documented in t
 ### Added
 - Stilldesk Dock, an optional replacement Dock based on ProperBar (MIT), in English and Traditional Chinese. It runs as a child process, so one set of permissions covers the whole app.
 - `STILLDESK_SIGN_IDENTITY` and `STILLDESK_KEYCHAIN` for signing with your own certificate.
-- Notifications can appear on the display in use or on one you choose. Off by default. Merged from [notify-mover](https://github.com/chase5ws/notify-mover).
+- Notifications can appear on the display in use or on one you choose. Off by default. Merged from the former notify-mover project.
 - `scripts/build-dock-app.sh` builds and installs only the Dock, and `stilldesk-dock --login-item=on|off` sets its login item.
 
 ### Changed
