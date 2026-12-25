@@ -1,7 +1,7 @@
-import BareDeskCore
+import StilldeskCore
 import Foundation
 
-enum BareDeskCLI {
+enum StilldeskCLI {
     private struct StatusJSON: Encodable {
         let clean: Bool
         let dockHidden: Bool
@@ -10,7 +10,7 @@ enum BareDeskCLI {
     }
 
     static let usageText = """
-    Usage: baredesk <command> [options]
+    Usage: stilldesk <command> [options]
 
     Commands:
       status [--json]             Show current Clean Desktop, Dock, and wallpaper status
@@ -46,7 +46,7 @@ enum BareDeskCLI {
             if arguments.count > 1 {
                 return usageError("Unexpected argument: \(arguments[1])")
             }
-            print(BareDeskInfo.version)
+            print(StilldeskInfo.version)
             return 0
 
         case "status":
@@ -74,7 +74,7 @@ enum BareDeskCLI {
         case 1 where args[0] == "--json":
             jsonOutput = true
         default:
-            return usageError("Invalid arguments for status. Usage: baredesk status [--json]")
+            return usageError("Invalid arguments for status. Usage: stilldesk status [--json]")
         }
 
         cleanDesktop.refresh()
@@ -89,7 +89,7 @@ enum BareDeskCLI {
                 clean: clean,
                 dockHidden: dockHidden,
                 wallpapers: wallpaperCount,
-                version: BareDeskInfo.version
+                version: StilldeskInfo.version
             )
             let encoder = JSONEncoder()
             encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
@@ -103,14 +103,14 @@ enum BareDeskCLI {
             print("Clean Desktop: \(clean ? "on" : "off")")
             print("Hide Dock: \(dockHidden ? "hidden" : "visible")")
             print("Wallpapers: \(wallpaperCount)")
-            print("Version: \(BareDeskInfo.version)")
+            print("Version: \(StilldeskInfo.version)")
         }
         return 0
     }
 
     private static func runClean(args: [String], cleanDesktop: CleanDesktop) -> Int32 {
         guard args.count == 1 else {
-            return usageError("Usage: baredesk clean on|off")
+            return usageError("Usage: stilldesk clean on|off")
         }
         let enable: Bool
         switch args[0] {
@@ -119,7 +119,7 @@ enum BareDeskCLI {
         case "off":
             enable = false
         default:
-            return usageError("Invalid argument '\(args[0])'. Usage: baredesk clean on|off")
+            return usageError("Invalid argument '\(args[0])'. Usage: stilldesk clean on|off")
         }
 
         switch cleanDesktop.setEnabled(enable) {
@@ -134,7 +134,7 @@ enum BareDeskCLI {
 
     private static func runDock(args: [String], nativeDock: NativeDock) -> Int32 {
         guard args.count == 1 else {
-            return usageError("Usage: baredesk dock hide|show")
+            return usageError("Usage: stilldesk dock hide|show")
         }
         let hide: Bool
         switch args[0] {
@@ -143,7 +143,7 @@ enum BareDeskCLI {
         case "show":
             hide = false
         default:
-            return usageError("Invalid argument '\(args[0])'. Usage: baredesk dock hide|show")
+            return usageError("Invalid argument '\(args[0])'. Usage: stilldesk dock hide|show")
         }
 
         switch nativeDock.setHidden(hide) {
@@ -158,12 +158,12 @@ enum BareDeskCLI {
 
     private static func runWallpaper(args: [String], cleanDesktop: CleanDesktop) -> Int32 {
         guard let subcommand = args.first else {
-            return usageError("Usage: baredesk wallpaper remember|set <path>")
+            return usageError("Usage: stilldesk wallpaper remember|set <path>")
         }
         switch subcommand {
         case "remember":
             guard args.count == 1 else {
-                return usageError("Usage: baredesk wallpaper remember")
+                return usageError("Usage: stilldesk wallpaper remember")
             }
             switch cleanDesktop.rememberCurrent() {
             case .success(let msg):
@@ -176,7 +176,7 @@ enum BareDeskCLI {
 
         case "set":
             guard args.count == 2 else {
-                return usageError("Usage: baredesk wallpaper set <path>")
+                return usageError("Usage: stilldesk wallpaper set <path>")
             }
             let path = (args[1] as NSString).expandingTildeInPath
             let absolutePath = URL(fileURLWithPath: path).standardizedFileURL.path
@@ -190,7 +190,7 @@ enum BareDeskCLI {
             }
 
         default:
-            return usageError("Unknown wallpaper subcommand '\(subcommand)'. Usage: baredesk wallpaper remember|set <path>")
+            return usageError("Unknown wallpaper subcommand '\(subcommand)'. Usage: stilldesk wallpaper remember|set <path>")
         }
     }
 

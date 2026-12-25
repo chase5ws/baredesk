@@ -232,7 +232,7 @@ struct BarMenu: View {
 
     var body: some View {
         Toggle(L("Hide the macOS Dock"), isOn: $prefs.hideSystemDock)
-        Button(L("BareDesk Dock Settings…")) { SettingsWindow.show() }
-        Button(L("Quit BareDesk Dock")) { NSApp.terminate(nil) }
+        Button(L("Stilldesk Dock Settings…")) { SettingsWindow.show() }
+        Button(L("Quit Stilldesk Dock")) { NSApp.terminate(nil) }
     }
 }

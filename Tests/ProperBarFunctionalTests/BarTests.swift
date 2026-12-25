@@ -18,8 +18,8 @@ struct BarTests {
         let app = try await DemoApp()
         let start = try #require(app.element("start-button"))
         start.perform(kAXPressAction)
-        try #require(await waitFor { app.labeled("BareDesk Dock Settings") }).perform(kAXPressAction)
-        let settings = try #require(await waitFor { app.window(titled: "BareDesk Dock Settings") })
+        try #require(await waitFor { app.labeled("Stilldesk Dock Settings") }).perform(kAXPressAction)
+        let settings = try #require(await waitFor { app.window(titled: "Stilldesk Dock Settings") })
 
         let other = try await DemoApp(idle: true)
         try #require(await eventually { !app.isFrontmost })
@@ -32,7 +32,7 @@ struct BarTests {
         #expect(await eventually { !app.hasSearchField })
         try await Task.sleep(for: .milliseconds(500))
         #expect(app.isFrontmost, "the launcher handed focus back to the other app, burying Settings")
-        #expect(app.window(titled: "BareDesk Dock Settings") != nil)
+        #expect(app.window(titled: "Stilldesk Dock Settings") != nil)
         withExtendedLifetime(other) {}
     }
 
@@ -41,7 +41,7 @@ struct BarTests {
         let before = try #require(app.element("tile")).frame.width
 
         app.element("start-button")?.perform(kAXPressAction)
-        try #require(await waitFor { app.labeled("BareDesk Dock Settings") }).perform(kAXPressAction)
+        try #require(await waitFor { app.labeled("Stilldesk Dock Settings") }).perform(kAXPressAction)
         let slider = try #require(await waitFor { app.labeled("Icon padding") })
         let margin = try #require(slider.number)
         for _ in 0..<20 where (slider.number ?? .infinity) < 20 { slider.perform(kAXIncrementAction) }

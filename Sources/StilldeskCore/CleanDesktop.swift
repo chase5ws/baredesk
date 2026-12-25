@@ -1,6 +1,6 @@
 import Foundation
 
-public struct BareDeskError: LocalizedError, Equatable {
+public struct StilldeskError: LocalizedError, Equatable {
     public let message: String
 
     public init(_ message: String) {
@@ -35,9 +35,9 @@ public final class CleanDesktop {
         setWallpaper: @escaping (String, String) throws -> Void = Wallpapers.applySystemWallpaper
     ) {
         self.domain = domain
-            ?? BareDeskInfo.envValue(BareDeskInfo.windowManagerDomainEnv, environment: environment)
-            ?? BareDeskInfo.defaultWindowManagerDomain
-        self.store = store ?? BareDeskInfo.makeStateStore(environment: environment)
+            ?? StilldeskInfo.envValue(StilldeskInfo.windowManagerDomainEnv, environment: environment)
+            ?? StilldeskInfo.defaultWindowManagerDomain
+        self.store = store ?? StilldeskInfo.makeStateStore(environment: environment)
         self.preferences = preferences
         self.readWallpapers = readWallpapers
         self.setWallpaper = setWallpaper
@@ -65,7 +65,7 @@ public final class CleanDesktop {
     }
 
     @discardableResult
-    public func setEnabled(_ on: Bool) -> Result<String, BareDeskError> {
+    public func setEnabled(_ on: Bool) -> Result<String, StilldeskError> {
         if on {
             if !isOn {
                 var prev: [String: String] = [:]
@@ -101,12 +101,12 @@ public final class CleanDesktop {
     }
 
     @discardableResult
-    public func rememberCurrent() -> Result<String, BareDeskError> {
+    public func rememberCurrent() -> Result<String, StilldeskError> {
         let current = readWallpapers()
         if current.isEmpty {
             let err = "Could not read current wallpapers."
             message = err
-            return .failure(BareDeskError(err))
+            return .failure(StilldeskError(err))
         }
         store.set(current, forKey: Self.wallpapersKey)
         wallpapers = current
@@ -116,17 +116,17 @@ public final class CleanDesktop {
     }
 
     @discardableResult
-    public func applyImage(_ path: String) -> Result<String, BareDeskError> {
+    public func applyImage(_ path: String) -> Result<String, StilldeskError> {
         guard FileManager.default.fileExists(atPath: path) else {
             let err = "Wallpaper file not found: \((path as NSString).lastPathComponent)"
             message = err
-            return .failure(BareDeskError(err))
+            return .failure(StilldeskError(err))
         }
         let current = readWallpapers()
         if current.isEmpty {
             let err = "No displays found."
             message = err
-            return .failure(BareDeskError(err))
+            return .failure(StilldeskError(err))
         }
         var saved = store.dictionary(forKey: Self.wallpapersKey) as? [String: String] ?? [:]
         var errors: [String] = []
@@ -145,7 +145,7 @@ public final class CleanDesktop {
         if !errors.isEmpty {
             let err = "Failed to set wallpaper: \(errors.joined(separator: "; "))"
             message = err
-            return .failure(BareDeskError(err))
+            return .failure(StilldeskError(err))
         }
         store.set(saved, forKey: Self.wallpapersKey)
         wallpapers = saved
@@ -155,7 +155,7 @@ public final class CleanDesktop {
     }
 
     @discardableResult
-    public func applyWallpapers() -> Result<String, BareDeskError> {
+    public func applyWallpapers() -> Result<String, StilldeskError> {
         wallpapers = store.dictionary(forKey: Self.wallpapersKey) as? [String: String] ?? [:]
         if wallpapers.isEmpty {
             message = ""
@@ -185,7 +185,7 @@ public final class CleanDesktop {
         }
         message = parts.joined(separator: "; ")
         if !parts.isEmpty {
-            return .failure(BareDeskError(message))
+            return .failure(StilldeskError(message))
         }
         return .success("")
     }

@@ -1,5 +1,5 @@
 import AppKit
-import BareDeskCore
+import StilldeskCore
 import ServiceManagement
 import UniformTypeIdentifiers
 
@@ -7,7 +7,7 @@ final class MenuBarApp: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private let cleanDesktop = CleanDesktop()
     private let nativeDock = NativeDock()
     private let dock = DockProcess(executable: (Bundle.main.executableURL ?? URL(fileURLWithPath: CommandLine.arguments[0]))
-        .deletingLastPathComponent().appendingPathComponent("baredesk-dock"))
+        .deletingLastPathComponent().appendingPathComponent("stilldesk-dock"))
     private var statusItem: NSStatusItem!
     private var menu: NSMenu!
 
@@ -27,10 +27,10 @@ final class MenuBarApp: NSObject, NSApplicationDelegate, NSMenuDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         if let button = statusItem.button {
-            let image = NSImage(systemSymbolName: "desktopcomputer", accessibilityDescription: "BareDesk")
+            let image = NSImage(systemSymbolName: "desktopcomputer", accessibilityDescription: "Stilldesk")
             image?.isTemplate = true
             button.image = image
-            button.toolTip = "BareDesk"
+            button.toolTip = "Stilldesk"
         }
 
         menu = NSMenu()
@@ -44,7 +44,7 @@ final class MenuBarApp: NSObject, NSApplicationDelegate, NSMenuDelegate {
         hideDockItem.target = self
         menu.addItem(hideDockItem)
 
-        dockItem = NSMenuItem(title: "BareDesk Dock", action: #selector(toggleDock), keyEquivalent: "")
+        dockItem = NSMenuItem(title: "Stilldesk Dock", action: #selector(toggleDock), keyEquivalent: "")
         dockItem.target = self
         dockItem.isHidden = !dock.isAvailable
         menu.addItem(dockItem)
@@ -65,7 +65,7 @@ final class MenuBarApp: NSObject, NSApplicationDelegate, NSMenuDelegate {
         launchAtLoginItem.target = self
         menu.addItem(launchAtLoginItem)
 
-        let aboutItem = NSMenuItem(title: "About BareDesk", action: #selector(showAbout), keyEquivalent: "")
+        let aboutItem = NSMenuItem(title: "About Stilldesk", action: #selector(showAbout), keyEquivalent: "")
         aboutItem.target = self
         menu.addItem(aboutItem)
 
@@ -75,7 +75,7 @@ final class MenuBarApp: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         statusItem.menu = menu
         dock.onChange = { [weak self] in self?.syncMenuStates() }
-        do { try dock.startIfEnabled() } catch { showAlert(title: "BareDesk Dock", message: error.localizedDescription) }
+        do { try dock.startIfEnabled() } catch { showAlert(title: "Stilldesk Dock", message: error.localizedDescription) }
         syncMenuStates()
     }
 
@@ -113,7 +113,7 @@ final class MenuBarApp: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     @objc private func toggleDock() {
-        do { try dock.setEnabled(!dock.isRunning) } catch { showAlert(title: "BareDesk Dock", message: error.localizedDescription) }
+        do { try dock.setEnabled(!dock.isRunning) } catch { showAlert(title: "Stilldesk Dock", message: error.localizedDescription) }
         syncMenuStates()
     }
 
@@ -155,8 +155,8 @@ final class MenuBarApp: NSObject, NSApplicationDelegate, NSMenuDelegate {
         NSApp.activate(ignoringOtherApps: true)
         let alert = NSAlert()
         alert.alertStyle = .informational
-        alert.messageText = "BareDesk"
-        alert.informativeText = "Version \(BareDeskInfo.version)\nKeep every display desktop clean with one click."
+        alert.messageText = "Stilldesk"
+        alert.informativeText = "Version \(StilldeskInfo.version)\nKeep every display desktop clean with one click."
         alert.addButton(withTitle: "OK")
         alert.runModal()
     }

@@ -1,6 +1,6 @@
 import Foundation
 
-/// Runs the BareDesk Dock as a child process, so it shares the permissions given to the app that starts it.
+/// Runs the Stilldesk Dock as a child process, so it shares the permissions given to the app that starts it.
 public final class DockProcess {
     public static let enabledKey = "dockEnabled"
 
@@ -9,7 +9,7 @@ public final class DockProcess {
     private var process: Process?
     public var onChange: (() -> Void)?
 
-    public init(executable: URL, store: UserDefaults = BareDeskInfo.makeStateStore()) {
+    public init(executable: URL, store: UserDefaults = StilldeskInfo.makeStateStore()) {
         self.executable = executable
         self.store = store
     }

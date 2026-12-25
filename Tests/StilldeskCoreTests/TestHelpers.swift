@@ -1,4 +1,4 @@
-import BareDeskCore
+import StilldeskCore
 import Foundation
 
 final class InMemoryPreferencesStore: PreferencesStore {

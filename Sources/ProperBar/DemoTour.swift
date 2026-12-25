@@ -67,7 +67,7 @@ extension Demo {
         guard let screen = panel.screen else { return }
         let window = NSWindow(contentViewController: NSHostingController(rootView: SettingsView()))
         window.styleMask = [.titled]
-        window.title = L("BareDesk Dock Settings")
+        window.title = L("Stilldesk Dock Settings")
         window.setFrameOrigin(CGPoint(x: screen.frame.midX - window.frame.width / 2, y: screen.frame.midY - window.frame.height / 2))
         window.orderFrontRegardless()
         self.window = window

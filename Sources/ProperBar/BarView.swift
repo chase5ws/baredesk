@@ -351,7 +351,7 @@ struct TileMenu: View {
             Button(L("Open")) { TileActions.open(tile) }
         }
         Divider()
-        Menu("BareDesk Dock") { BarMenu() }
+        Menu("Stilldesk Dock") { BarMenu() }
     }
 }
 

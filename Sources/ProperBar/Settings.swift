@@ -66,7 +66,7 @@ enum SettingsWindow {
         PanelPresenter.shared.dismiss(restoreFocus: false)
         if window == nil {
             let window = NSWindow(contentViewController: NSHostingController(rootView: SettingsView()))
-            window.title = L("BareDesk Dock Settings")
+            window.title = L("Stilldesk Dock Settings")
             window.styleMask = [.titled, .closable]
             window.isReleasedWhenClosed = false
             self.window = window
@@ -180,6 +180,20 @@ struct SettingsView: View {
                 if prefs.screenMode == .single {
                     picker(L("Display"), $prefs.singleScreenName, NSScreen.screens.map(\.localizedName), \.self)
                 }
+                Picker(L("Show notifications on"), selection: $prefs.notificationDisplay) {
+                    Text(L("Main display (macOS default)")).tag("")
+                    Text(L("The display in use")).tag(NotificationMover.active)
+                    ForEach(notificationDisplays, id: \.self) { Text($0).tag($0) }
+                }
+                .disabled(Notifications.movedByCrewDeck)
+                if Notifications.movedByCrewDeck {
+                    Text(L("CrewDeck is already moving notifications.")).font(.callout).foregroundStyle(.secondary)
+                } else if !prefs.notificationDisplay.isEmpty && !accessibility {
+                    permission(L("Needs the Accessibility permission"), detail: L("Without it, notifications stay on the main display"), granted: false) {
+                        Permissions.requestAccessibility()
+                        Permissions.openPane("Privacy_Accessibility")
+                    }
+                }
             }
 
             Section(L("Items")) {
@@ -195,7 +209,7 @@ struct SettingsView: View {
 
             Section(L("System")) {
                 Toggle(L("Hide the macOS Dock"), isOn: $prefs.hideSystemDock)
-                Toggle(L("Open BareDesk at login"), isOn: $launchAtLogin)
+                Toggle(L("Open Stilldesk at login"), isOn: $launchAtLogin)
                     .onChange(of: launchAtLogin) { _, on in
                         _ = try? on ? SMAppService.mainApp.register() : SMAppService.mainApp.unregister()
                         launchAtLogin = SMAppService.mainApp.status == .enabled
@@ -208,7 +222,7 @@ struct SettingsView: View {
                     .foregroundStyle(.secondary)
                 Link("Based on ProperBar by Manuel Landreau (MIT)", destination: URL(string: "https://github.com/manuelLandreau/proper-bar")!)
                     .font(.callout)
-                Button(L("Quit BareDesk Dock")) { NSApp.terminate(nil) }
+                Button(L("Quit Stilldesk Dock")) { NSApp.terminate(nil) }
             }
         }
         .formStyle(.grouped)
@@ -218,6 +232,12 @@ struct SettingsView: View {
             accessibility = Permissions.accessibility
             screenRecording = Permissions.screenRecording
         }
+    }
+
+    /// Keeps the saved display in the list while it is unplugged, or the picker would show nothing.
+    private var notificationDisplays: [String] {
+        let names = NSScreen.screens.dropFirst().map(\.localizedName), saved = prefs.notificationDisplay
+        return names + (saved.isEmpty || saved == NotificationMover.active || names.contains(saved) ? [] : [saved])
     }
 
     private func picker<T: Hashable>(_ title: String, _ selection: Binding<T>, _ cases: [T], _ label: KeyPath<T, String>) -> some View {

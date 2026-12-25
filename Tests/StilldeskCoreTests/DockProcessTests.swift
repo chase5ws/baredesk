@@ -1,4 +1,4 @@
-import BareDeskCore
+import StilldeskCore
 import Foundation
 import Testing
 

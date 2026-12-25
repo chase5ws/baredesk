@@ -1,4 +1,4 @@
-import BareDeskCore
+import StilldeskCore
 import Foundation
 import Testing
 
@@ -171,7 +171,7 @@ final class NativeDockTests {
         let dock = NativeDock(
             store: store,
             preferences: CFPreferencesStore(),
-            environment: [BareDeskInfo.dockDomainEnv: domain]
+            environment: [StilldeskInfo.dockDomainEnv: domain]
         )
 
         #expect(dock.domain == domain)

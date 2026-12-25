@@ -1,14 +1,17 @@
 # Changelog
 
-All notable changes to BareDesk are documented in this file.
+All notable changes to Stilldesk (BareDesk until 2026-12-25) are documented in this file.
 
 ## [0.2.0] - Unreleased
 
 ### Added
-- BareDesk Dock, an optional replacement Dock based on ProperBar (MIT), in English and Traditional Chinese. It runs as a child process, so one set of permissions covers the whole app.
-- `BAREDESK_SIGN_IDENTITY` and `BAREDESK_KEYCHAIN` for signing with your own certificate.
+- Stilldesk Dock, an optional replacement Dock based on ProperBar (MIT), in English and Traditional Chinese. It runs as a child process, so one set of permissions covers the whole app.
+- `STILLDESK_SIGN_IDENTITY` and `STILLDESK_KEYCHAIN` for signing with your own certificate.
+- Notifications can appear on the display in use or on one you choose. Off by default. Merged from [notify-mover](https://github.com/chase5ws/notify-mover).
+- `scripts/build-dock-app.sh` builds and installs only the Dock, and `stilldesk-dock --login-item=on|off` sets its login item.
 
 ### Changed
+- Renamed from BareDesk to Stilldesk: the app, the `stilldesk` command and the `STILLDESK_*` environment variables. The bundle identifier and saved settings stay the same.
 - Requires macOS 15 and Swift 6.
 
 ## [0.1.0] - 2026-12-23

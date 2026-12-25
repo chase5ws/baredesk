@@ -6,22 +6,22 @@ cd "$ROOT_DIR"
 
 source scripts/env.sh
 swift build >/dev/null
-BIN="$(swift build --show-bin-path)/baredesk"
+BIN="$(swift build --show-bin-path)/stilldesk"
 
 RUN_ID="$$.$RANDOM"
-export BAREDESK_WM_DOMAIN="io.github.chase5ws.baredesk.clitest.wm.${RUN_ID}"
-export BAREDESK_DOCK_DOMAIN="io.github.chase5ws.baredesk.clitest.dock.${RUN_ID}"
-export BAREDESK_STATE_SUITE="io.github.chase5ws.baredesk.clitest.state.${RUN_ID}"
+export STILLDESK_WM_DOMAIN="io.github.chase5ws.baredesk.clitest.wm.${RUN_ID}"
+export STILLDESK_DOCK_DOMAIN="io.github.chase5ws.baredesk.clitest.dock.${RUN_ID}"
+export STILLDESK_STATE_SUITE="io.github.chase5ws.baredesk.clitest.state.${RUN_ID}"
 
 TMP_DIR="$(mktemp -d)"
 
 cleanup() {
-    defaults delete "$BAREDESK_WM_DOMAIN" >/dev/null 2>&1 || true
-    defaults delete "$BAREDESK_DOCK_DOMAIN" >/dev/null 2>&1 || true
-    defaults delete "$BAREDESK_STATE_SUITE" >/dev/null 2>&1 || true
-    rm -f "$HOME/Library/Preferences/${BAREDESK_WM_DOMAIN}.plist" \
-          "$HOME/Library/Preferences/${BAREDESK_DOCK_DOMAIN}.plist" \
-          "$HOME/Library/Preferences/${BAREDESK_STATE_SUITE}.plist"
+    defaults delete "$STILLDESK_WM_DOMAIN" >/dev/null 2>&1 || true
+    defaults delete "$STILLDESK_DOCK_DOMAIN" >/dev/null 2>&1 || true
+    defaults delete "$STILLDESK_STATE_SUITE" >/dev/null 2>&1 || true
+    rm -f "$HOME/Library/Preferences/${STILLDESK_WM_DOMAIN}.plist" \
+          "$HOME/Library/Preferences/${STILLDESK_DOCK_DOMAIN}.plist" \
+          "$HOME/Library/Preferences/${STILLDESK_STATE_SUITE}.plist"
     rm -rf "$TMP_DIR"
 }
 trap cleanup EXIT
@@ -65,7 +65,7 @@ VERSION_OUT="$("$BIN" --version)"
 [[ "$VERSION_OUT" == "0.2.0" ]] || { echo "FAIL: unexpected version '$VERSION_OUT'" >&2; exit 1; }
 
 HELP_OUT="$("$BIN" --help)"
-[[ "$HELP_OUT" == *"Usage: baredesk"* ]] || { echo "FAIL: unexpected help output" >&2; exit 1; }
+[[ "$HELP_OUT" == *"Usage: stilldesk"* ]] || { echo "FAIL: unexpected help output" >&2; exit 1; }
 
 STATUS_OUT="$("$BIN" status)"
 [[ "$STATUS_OUT" == *"Clean Desktop: off"* ]] || { echo "FAIL: unexpected status output" >&2; exit 1; }
@@ -88,7 +88,7 @@ assert_json "$("$BIN" status --json)" "false" "true" "0.2.0"
 "$BIN" dock show
 assert_json "$("$BIN" status --json)" "false" "false" "0.2.0"
 
-assert_exit 1 wallpaper set "/nonexistent/baredesk-missing-${RUN_ID}.png"
+assert_exit 1 wallpaper set "/nonexistent/stilldesk-missing-${RUN_ID}.png"
 
 set +e
 REMEMBER_OUT="$("$BIN" wallpaper remember 2>&1)"

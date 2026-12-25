@@ -1,16 +1,16 @@
 import CoreFoundation
 import Foundation
 
-public enum BareDeskInfo {
+public enum StilldeskInfo {
     public static let version = "0.2.0"
     public static let bundleIdentifier = "io.github.chase5ws.baredesk"
     public static let defaultStateSuite = "io.github.chase5ws.baredesk.state"
     public static let defaultWindowManagerDomain = "com.apple.WindowManager"
     public static let defaultDockDomain = "com.apple.dock"
 
-    public static let windowManagerDomainEnv = "BAREDESK_WM_DOMAIN"
-    public static let dockDomainEnv = "BAREDESK_DOCK_DOMAIN"
-    public static let stateSuiteEnv = "BAREDESK_STATE_SUITE"
+    public static let windowManagerDomainEnv = "STILLDESK_WM_DOMAIN"
+    public static let dockDomainEnv = "STILLDESK_DOCK_DOMAIN"
+    public static let stateSuiteEnv = "STILLDESK_STATE_SUITE"
 
     public static func envValue(_ key: String, environment: [String: String] = ProcessInfo.processInfo.environment) -> String? {
         guard let value = environment[key], !value.isEmpty else { return nil }

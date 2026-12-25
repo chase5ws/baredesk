@@ -21,14 +21,14 @@ public final class NativeDock {
         environment: [String: String] = ProcessInfo.processInfo.environment,
         restart: (() -> Bool)? = nil
     ) {
-        let envDockDomain = BareDeskInfo.envValue(BareDeskInfo.dockDomainEnv, environment: environment)
-        let resolvedDomain = domain ?? envDockDomain ?? BareDeskInfo.defaultDockDomain
+        let envDockDomain = StilldeskInfo.envValue(StilldeskInfo.dockDomainEnv, environment: environment)
+        let resolvedDomain = domain ?? envDockDomain ?? StilldeskInfo.defaultDockDomain
         self.domain = resolvedDomain
-        self.store = store ?? BareDeskInfo.makeStateStore(environment: environment)
+        self.store = store ?? StilldeskInfo.makeStateStore(environment: environment)
         self.preferences = preferences
         if let restart {
             self.restart = restart
-        } else if envDockDomain != nil || resolvedDomain != BareDeskInfo.defaultDockDomain {
+        } else if envDockDomain != nil || resolvedDomain != StilldeskInfo.defaultDockDomain {
             self.restart = { true }
         } else {
             self.restart = NativeDock.restartDock
@@ -48,7 +48,7 @@ public final class NativeDock {
     }
 
     @discardableResult
-    public func setHidden(_ hide: Bool) -> Result<String, BareDeskError> {
+    public func setHidden(_ hide: Bool) -> Result<String, StilldeskError> {
         if hide {
             guard !isHidden else { return .success("") }
             var prev: [String: Any] = [:]
@@ -68,7 +68,7 @@ public final class NativeDock {
             } else {
                 let err = "Preferences saved, but Dock failed to restart."
                 message = err
-                return .failure(BareDeskError(err))
+                return .failure(StilldeskError(err))
             }
         } else {
             guard isHidden else { return .success("") }
@@ -88,7 +88,7 @@ public final class NativeDock {
             } else {
                 let err = "Preferences saved, but Dock failed to restart."
                 message = err
-                return .failure(BareDeskError(err))
+                return .failure(StilldeskError(err))
             }
         }
     }

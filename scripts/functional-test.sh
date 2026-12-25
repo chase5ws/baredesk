@@ -4,5 +4,5 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 source scripts/env.sh
-swift build -c release --product baredesk-dock
-PROPERBAR_BINARY="$PWD/.build/release/baredesk-dock" exec ./scripts/test.sh --filter ProperBarFunctionalTests "$@"
+swift build -c release --product stilldesk-dock
+PROPERBAR_BINARY="$PWD/.build/release/stilldesk-dock" exec ./scripts/test.sh --filter ProperBarFunctionalTests "$@"

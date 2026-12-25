@@ -1,6 +1,6 @@
 import AppKit
 
-/// The Dock runs as a child of BareDesk (or of another app that embeds it), so macOS counts its permissions as that
+/// The Dock runs as a child of Stilldesk (or of another app that embeds it), so macOS counts its permissions as that
 /// app's: one grant covers both. It must leave cleanly whenever that app does, or the macOS Dock would stay hidden.
 enum HostLink {
     private static var sources: [DispatchSourceProtocol] = []

@@ -5,6 +5,6 @@ let cliArguments = Array(CommandLine.arguments.dropFirst()).filter { !$0.hasPref
 if cliArguments.isEmpty {
     MenuBarApp.run()
 } else {
-    let exitCode = BareDeskCLI.run(arguments: cliArguments)
+    let exitCode = StilldeskCLI.run(arguments: cliArguments)
     exit(exitCode)
 }

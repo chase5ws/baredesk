@@ -24,7 +24,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         _ = SystemControls.shared
         prefsObserver = Prefs.shared.objectWillChange
             .debounce(for: .milliseconds(30), scheduler: RunLoop.main)
-            .sink { [weak self] in self?.reconcileBars() }
+            .sink { [weak self] in
+                self?.reconcileBars()
+                if !Demo.isOn { Notifications.apply(Prefs.shared.notificationDisplay) }
+            }
         guard !Demo.isOn else {
             Demo.start()
             return
@@ -43,6 +46,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         Prefs.shared.importDockPins()
         DockHider.apply(Prefs.shared.hideSystemDock)
+        Notifications.apply(Prefs.shared.notificationDisplay)
     }
 
     func applicationWillTerminate(_ notification: Notification) {

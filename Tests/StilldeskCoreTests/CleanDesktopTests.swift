@@ -1,4 +1,4 @@
-import BareDeskCore
+import StilldeskCore
 import Foundation
 import Testing
 
@@ -27,7 +27,7 @@ final class CleanDesktopTests {
     }
 
     private func makeTempImage(named name: String = "wallpaper.png") throws -> String {
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("baredesk-test-\(UUID().uuidString)")
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("stilldesk-test-\(UUID().uuidString)")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         tempDirsToClean.append(dir)
         let file = dir.appendingPathComponent(name)

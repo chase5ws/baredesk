@@ -1,25 +1,25 @@
-# BareDesk
+# Stilldesk
 
 > A lightweight, zero-dependency macOS menu bar app and CLI that hides desktop icons, widgets, and the Dock across all displays with one click and restores previous settings cleanly.
 
-BareDesk is built with Swift Package Manager (Swift 6, macOS 15+, AppKit). The app also includes BareDesk Dock, an optional replacement Dock based on ProperBar (MIT). In the `baredesk` binary, running without arguments launches the menu bar app, while passing subcommands runs the CLI (`status --json`, `clean on|off`, `dock hide|show`, `wallpaper remember|set <path>`).
+Stilldesk is built with Swift Package Manager (Swift 6, macOS 15+, AppKit). The app also includes Stilldesk Dock, an optional replacement Dock based on ProperBar (MIT). In the `stilldesk` binary, running without arguments launches the menu bar app, while passing subcommands runs the CLI (`status --json`, `clean on|off`, `dock hide|show`, `wallpaper remember|set <path>`).
 
 ## Install
 
-- [Website](https://chase5ws.com/os/baredesk/): What BareDesk does, how to install it, and FAQ.
-- [Download BareDesk 0.1.0 (.dmg)](https://github.com/chase5ws/baredesk/releases/download/v0.1.0/BareDesk-0.1.0.dmg): Universal installer for macOS 14 or later. Not notarized; allow it in System Settings > Privacy & Security on first launch.
+- [Website](https://chase5ws.com/os/stilldesk/): What Stilldesk does, how to install it, and FAQ.
+- [Download BareDesk 0.1.0 (.dmg)](https://github.com/chase5ws/stilldesk/releases/download/v0.1.0/BareDesk-0.1.0.dmg): Universal installer for macOS 14 or later. Not notarized; allow it in System Settings > Privacy & Security on first launch.
 
 ## Documentation
 
-- [README](https://github.com/chase5ws/baredesk/blob/main/README.md): Overview, features, installation, CLI usage, restore steps, and FAQ.
-- [README (Traditional Chinese)](https://github.com/chase5ws/baredesk/blob/main/README.zh-TW.md): Traditional Chinese documentation.
-- [AGENTS.md](https://github.com/chase5ws/baredesk/blob/main/AGENTS.md): Build, test, CLI, and safety instructions for AI agents.
-- [CHANGELOG.md](https://github.com/chase5ws/baredesk/blob/main/CHANGELOG.md): Release history.
-- [CONTRIBUTING.md](https://github.com/chase5ws/baredesk/blob/main/CONTRIBUTING.md): Contribution guidelines.
+- [README](https://github.com/chase5ws/stilldesk/blob/main/README.md): Overview, features, installation, CLI usage, restore steps, and FAQ.
+- [README (Traditional Chinese)](https://github.com/chase5ws/stilldesk/blob/main/README.zh-TW.md): Traditional Chinese documentation.
+- [AGENTS.md](https://github.com/chase5ws/stilldesk/blob/main/AGENTS.md): Build, test, CLI, and safety instructions for AI agents.
+- [CHANGELOG.md](https://github.com/chase5ws/stilldesk/blob/main/CHANGELOG.md): Release history.
+- [CONTRIBUTING.md](https://github.com/chase5ws/stilldesk/blob/main/CONTRIBUTING.md): Contribution guidelines.
 
 ## Source
 
-- [Package.swift](https://github.com/chase5ws/baredesk/blob/main/Package.swift): SwiftPM package manifest.
-- [Sources/BareDeskCore](https://github.com/chase5ws/baredesk/tree/main/Sources/BareDeskCore): Core preferences, Clean Desktop, Native Dock, and wallpaper logic.
-- [Sources/baredesk](https://github.com/chase5ws/baredesk/tree/main/Sources/baredesk): Unified menu bar app and CLI executable.
-- [Tests/BareDeskCoreTests](https://github.com/chase5ws/baredesk/tree/main/Tests/BareDeskCoreTests): Isolated unit tests.
+- [Package.swift](https://github.com/chase5ws/stilldesk/blob/main/Package.swift): SwiftPM package manifest.
+- [Sources/StilldeskCore](https://github.com/chase5ws/stilldesk/tree/main/Sources/StilldeskCore): Core preferences, Clean Desktop, Native Dock, and wallpaper logic.
+- [Sources/stilldesk](https://github.com/chase5ws/stilldesk/tree/main/Sources/stilldesk): Unified menu bar app and CLI executable.
+- [Tests/StilldeskCoreTests](https://github.com/chase5ws/stilldesk/tree/main/Tests/StilldeskCoreTests): Isolated unit tests.

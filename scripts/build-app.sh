@@ -6,7 +6,7 @@ cd "$ROOT_DIR"
 source scripts/env.sh
 
 VERSION="0.2.0"
-APP_NAME="BareDesk"
+APP_NAME="Stilldesk"
 BUNDLE_ID="io.github.chase5ws.baredesk"
 BUILD_DIR="$ROOT_DIR/build"
 APP_BUNDLE="$BUILD_DIR/${APP_NAME}.app"
@@ -25,7 +25,7 @@ else
     BIN_DIR="$(swift build -c release --show-bin-path)"
 fi
 
-cp "$BIN_DIR/baredesk" "$BIN_DIR/baredesk-dock" "$APP_BUNDLE/Contents/MacOS/"
+cp "$BIN_DIR/stilldesk" "$BIN_DIR/stilldesk-dock" "$APP_BUNDLE/Contents/MacOS/"
 cp Resources/AppIcon.icns "$APP_BUNDLE/Contents/Resources/"
 cp LICENSE "$APP_BUNDLE/Contents/Resources/LICENSE.txt"
 cp LICENSES/ProperBar.txt "$APP_BUNDLE/Contents/Resources/LICENSE-ProperBar.txt"
@@ -42,7 +42,7 @@ cat > "$APP_BUNDLE/Contents/Info.plist" <<EOF
     <key>CFBundleIdentifier</key>
     <string>${BUNDLE_ID}</string>
     <key>CFBundleExecutable</key>
-    <string>baredesk</string>
+    <string>stilldesk</string>
     <key>CFBundleIconFile</key>
     <string>AppIcon</string>
     <key>CFBundlePackageType</key>
@@ -56,9 +56,9 @@ cat > "$APP_BUNDLE/Contents/Info.plist" <<EOF
     <key>LSUIElement</key>
     <true/>
     <key>NSAppleEventsUsageDescription</key>
-    <string>BareDesk uses this to restart, shut down, log out and switch Dark Mode.</string>
+    <string>Stilldesk uses this to restart, shut down, log out and switch Dark Mode.</string>
     <key>NSBluetoothAlwaysUsageDescription</key>
-    <string>BareDesk uses this to show and switch Bluetooth.</string>
+    <string>Stilldesk uses this to show and switch Bluetooth.</string>
     <key>NSHighResolutionCapable</key>
     <true/>
 </dict>
@@ -66,11 +66,11 @@ cat > "$APP_BUNDLE/Contents/Info.plist" <<EOF
 EOF
 
 # An ad-hoc signature changes on every build, and macOS drops the app's permissions with it. Set
-# BAREDESK_SIGN_IDENTITY (and BAREDESK_KEYCHAIN) to sign with your own certificate and keep them.
-IDENTITY="${BAREDESK_SIGN_IDENTITY:--}"
+# STILLDESK_SIGN_IDENTITY (and STILLDESK_KEYCHAIN) to sign with your own certificate and keep them.
+IDENTITY="${STILLDESK_SIGN_IDENTITY:--}"
 SIGN=(codesign --force --sign "$IDENTITY")
-[ -z "${BAREDESK_KEYCHAIN:-}" ] || SIGN+=(--keychain "$BAREDESK_KEYCHAIN")
-"${SIGN[@]}" --identifier "$BUNDLE_ID.dock" "$APP_BUNDLE/Contents/MacOS/baredesk-dock"
+[ -z "${STILLDESK_KEYCHAIN:-}" ] || SIGN+=(--keychain "$STILLDESK_KEYCHAIN")
+"${SIGN[@]}" --identifier "$BUNDLE_ID.dock" "$APP_BUNDLE/Contents/MacOS/stilldesk-dock"
 "${SIGN[@]}" "$APP_BUNDLE"
 ditto -c -k --keepParent "$APP_BUNDLE" "$ZIP_PATH"
 

@@ -162,6 +162,8 @@ final class Prefs: ObservableObject {
     @Published var followsUse = load("followsUse", true) { didSet { store("followsUse", followsUse) } }
     @Published var followsClick = load("followsClick", true) { didSet { store("followsClick", followsClick) } }
     @Published var screenMode = load("screenMode", ScreenMode.perScreen) { didSet { store("screenMode", screenMode) } }
+    /// Where macOS notifications go: empty leaves them alone, else "auto", "active" or a display name.
+    @Published var notificationDisplay = load("notificationDisplay", "") { didSet { store("notificationDisplay", notificationDisplay) } }
     @Published var singleScreenName = load("singleScreenName", "") { didSet { store("singleScreenName", singleScreenName) } }
     @Published var theme = load("theme", Theme.system) {
         didSet {

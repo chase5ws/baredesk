@@ -144,7 +144,7 @@ struct StartView: View {
             Image(systemName: "person.crop.circle.fill").font(.system(size: 22)).foregroundStyle(.secondary)
             Text(Demo.isOn ? Demo.userName : NSFullUserName()).font(.system(size: 12, weight: .medium))
             Spacer()
-            PowerButton(symbol: "gearshape.fill", label: L("BareDesk Dock Settings")) { SettingsWindow.show() }
+            PowerButton(symbol: "gearshape.fill", label: L("Stilldesk Dock Settings")) { SettingsWindow.show() }
             Divider().frame(height: 18).padding(.horizontal, 4)
             PowerButton(symbol: "lock.fill", label: L("Lock"), action: Power.lock)
             PowerButton(symbol: "moon.zzz.fill", label: L("Sleep"), action: Power.sleep)

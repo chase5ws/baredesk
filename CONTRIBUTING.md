@@ -1,4 +1,4 @@
-# Contributing to BareDesk
+# Contributing to Stilldesk
 
 Contributions are welcome.
 
@@ -17,5 +17,5 @@ Contributions are welcome.
    ./scripts/test.sh --skip ProperBarFunctionalTests
    bash scripts/test-cli.sh
    ```
-3. Ensure tests use isolated preference domains (`BAREDESK_WM_DOMAIN`, `BAREDESK_DOCK_DOMAIN`, `BAREDESK_STATE_SUITE`) and never modify real system settings or run `killall Dock`.
+3. Ensure tests use isolated preference domains (`STILLDESK_WM_DOMAIN`, `STILLDESK_DOCK_DOMAIN`, `STILLDESK_STATE_SUITE`) and never modify real system settings or run `killall Dock`.
 4. Keep code and documentation in English (except `README.zh-TW.md` and `Localization.swift`).
