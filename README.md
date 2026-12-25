@@ -6,7 +6,7 @@ A clean desktop, a better Dock and notifications where you want them, on every M
 
 [![CI](https://github.com/chase5ws/stilldesk/actions/workflows/ci.yml/badge.svg)](https://github.com/chase5ws/stilldesk/actions/workflows/ci.yml) ![Swift](https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white) ![Platform](https://img.shields.io/badge/platform-macOS%2015%2B-555555) ![License](https://img.shields.io/badge/license-MIT-blue)
 
-**English** · [繁體中文](README.zh-TW.md) · [Website](https://chase5ws.com/os/stilldesk/) · [Download 0.1.0 (.dmg)](https://github.com/chase5ws/stilldesk/releases/download/v0.1.0/BareDesk-0.1.0.dmg) · [Technical reference](docs/TECHNICAL.md) · [Changelog](CHANGELOG.md) · [For AI agents](AGENTS.md) · Author: https://chase5ws.com
+**English** · [繁體中文](README.zh-TW.md) · [Website](https://chase5ws.com/os/stilldesk/) · [Download 0.1.0 (.dmg)](https://github.com/chase5ws/stilldesk/releases/download/v0.1.0/BareDesk-0.1.0.dmg) · [Technical reference](docs/TECHNICAL.md) · Tech slides (full diagrams): https://chase5ws.com/os/slides/stilldesk/ · [Changelog](CHANGELOG.md) · [For AI agents](AGENTS.md) · Author: https://chase5ws.com
 
 > Stilldesk was called BareDesk until 2026-12-25. Your settings carry over; the 0.1.0 download still carries the old name.
 
@@ -107,7 +107,7 @@ flowchart LR
 | State suite `io.github.chase5ws.baredesk.state` | Previous values, wallpaper paths and whether the Dock should start; shared by the app and the CLI |
 | `Sources/ProperBar/`, `Sources/ProperBarCore/` | Stilldesk Dock (`stilldesk-dock`) and its tested logic |
 
-No server and no network requests. The full component diagram, the sequence diagram, the preference keys and the CI flow are in the [technical reference](docs/TECHNICAL.md).
+No server and no network requests. The full component diagram, the sequence diagrams and the CI flow are in the [tech slides](https://chase5ws.com/os/slides/stilldesk/); the preference keys are in the [technical reference](docs/TECHNICAL.md).
 
 ## 5. Security & Limitations
 
@@ -121,7 +121,7 @@ Stilldesk is an independent open-source project, not affiliated with Apple or Pr
 
 ## 6. Decision Tree
 
-Every decision adds a node here: solid lines are what was chosen, dashed lines what was dropped.
+Only decisions with a recorded reason are listed. Every decision adds a node here: solid lines are what was chosen, dashed lines what was dropped.
 
 ```mermaid
 flowchart TD
@@ -137,9 +137,6 @@ flowchart TD
     A4 --> D5{{"2026-12-24 Which macOS?"}}
     D5 -->|"chosen"| A5["macOS 15 and Swift 6"]
     D5 -.->|"dropped"| X5["macOS 14: 0.1.0 is the last build"]
-    A5 --> D6{{"2026-12-25 One project or two?"}}
-    D6 -->|"chosen"| A6["Rename to Stilldesk, merge notify-mover"]
-    D6 -.->|"retired"| X6["Separate notify-mover repository"]
 ```
 
 | Date | Decision | Why |
@@ -149,7 +146,6 @@ flowchart TD
 | 2026-12-23 | Environment overrides for every preference domain | Tests must never change real settings (`AGENTS.md`) |
 | 2026-12-24 | Ship Stilldesk Dock as a child process (`94fa826`) | macOS counts a child's permissions as the parent's, so one Accessibility grant covers the app |
 | 2026-12-24 | Require macOS 15 and Swift 6 (`CHANGELOG.md`) | The Dock code targets macOS 15 |
-| 2026-12-25 | Rename BareDesk to Stilldesk and merge notify-mover (`f2f445a`, `d62713c`) | Only the change is recorded |
 
 ## 7. Author & License
 

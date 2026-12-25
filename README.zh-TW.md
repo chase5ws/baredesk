@@ -6,7 +6,7 @@
 
 [![CI](https://github.com/chase5ws/stilldesk/actions/workflows/ci.yml/badge.svg)](https://github.com/chase5ws/stilldesk/actions/workflows/ci.yml) ![Swift](https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white) ![Platform](https://img.shields.io/badge/platform-macOS%2015%2B-555555) ![License](https://img.shields.io/badge/license-MIT-blue)
 
-[English](README.md) · **繁體中文** · [網站](https://chase5ws.com/os/stilldesk/) · [下載 0.1.0（.dmg）](https://github.com/chase5ws/stilldesk/releases/download/v0.1.0/BareDesk-0.1.0.dmg) · [技術文件](docs/TECHNICAL.zh-TW.md) · [更新紀錄](CHANGELOG.md) · [給 AI 代理](AGENTS.md) · 作者網站：https://chase5ws.com
+[English](README.md) · **繁體中文** · [網站](https://chase5ws.com/os/stilldesk/) · [下載 0.1.0（.dmg）](https://github.com/chase5ws/stilldesk/releases/download/v0.1.0/BareDesk-0.1.0.dmg) · [技術文件](docs/TECHNICAL.zh-TW.md) · 技術簡報（完整技術圖）：https://chase5ws.com/os/slides/stilldesk/ · [更新紀錄](CHANGELOG.md) · [給 AI 代理](AGENTS.md) · 作者網站：https://chase5ws.com
 
 > Stilldesk 在 2026-12-25 以前叫 BareDesk。原本的設定會沿用；0.1.0 的下載檔還是舊名字。
 
@@ -107,7 +107,7 @@ flowchart LR
 | 狀態 suite `io.github.chase5ws.baredesk.state` | 原本的值、桌布路徑、Dock 是否要啟動；App 與 CLI 共用 |
 | `Sources/ProperBar/`、`Sources/ProperBarCore/` | Stilldesk Dock（`stilldesk-dock`）與它有測試的邏輯 |
 
-沒有伺服器，也不發出網路請求。完整元件圖、流程循序圖、偏好設定鍵與 CI 流程在[技術文件](docs/TECHNICAL.zh-TW.md)。
+沒有伺服器，也不發出網路請求。完整元件圖、流程循序圖與 CI 流程在[技術簡報](https://chase5ws.com/os/slides/stilldesk/)，偏好設定鍵在[技術文件](docs/TECHNICAL.zh-TW.md)。
 
 ## 5. 安全與限制
 
@@ -121,7 +121,7 @@ Stilldesk 是獨立的開源專案，與 Apple、ProperBar 無關。Stilldesk Do
 
 ## 6. 決策樹
 
-每做一個決策就在這棵樹加一個節點：實線是採用的做法，虛線是放棄的做法。
+只收錄有留下原因的決策；每做一個決策就在這棵樹加一個節點：實線是採用的做法，虛線是放棄的做法。
 
 ```mermaid
 flowchart TD
@@ -137,9 +137,6 @@ flowchart TD
     A4 --> D5{{"2026-12-24 支援哪個 macOS？"}}
     D5 -->|"採用"| A5["macOS 15 與 Swift 6"]
     D5 -.->|"放棄"| X5["macOS 14：0.1.0 是最後一版"]
-    A5 --> D6{{"2026-12-25 一個專案還是兩個？"}}
-    D6 -->|"採用"| A6["改名 Stilldesk，併入 notify-mover"]
-    D6 -.->|"停用"| X6["獨立的 notify-mover repo"]
 ```
 
 | 日期 | 決策 | 原因 |
@@ -149,7 +146,6 @@ flowchart TD
 | 2026-12-23 | 每個偏好設定網域都能用環境變數覆寫 | 測試絕不能改到真正的設定（`AGENTS.md`） |
 | 2026-12-24 | Stilldesk Dock 以子程式執行（`94fa826`） | macOS 把子程式的權限算在父程式上，整個 App 只要給一次輔助使用權限 |
 | 2026-12-24 | 需要 macOS 15 與 Swift 6（`CHANGELOG.md`） | Dock 的程式以 macOS 15 為目標 |
-| 2026-12-25 | BareDesk 改名 Stilldesk 並併入 notify-mover（`f2f445a`、`d62713c`） | Commit 只記錄改動 |
 
 ## 7. 作者與授權
 
