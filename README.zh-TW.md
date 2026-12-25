@@ -4,7 +4,7 @@
 
 每個 Mac 螢幕都有乾淨的桌面、更好用的 Dock，通知也出現在你要的螢幕。選單列 App 加 CLI，免費開源。
 
-![Swift](https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white) ![macOS](https://img.shields.io/badge/macOS-15%2B-000000?logo=apple&logoColor=white) [![CI](https://github.com/chase5ws/stilldesk/actions/workflows/ci.yml/badge.svg)](https://github.com/chase5ws/stilldesk/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/chase5ws/stilldesk)](https://github.com/chase5ws/stilldesk/releases) ![Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen) ![License](https://img.shields.io/badge/license-MIT-blue)
+[![CI](https://github.com/chase5ws/stilldesk/actions/workflows/ci.yml/badge.svg)](https://github.com/chase5ws/stilldesk/actions/workflows/ci.yml) ![Swift](https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white) ![Platform](https://img.shields.io/badge/platform-macOS%2015%2B-555555) ![License](https://img.shields.io/badge/license-MIT-blue)
 
 [English](README.md) · **繁體中文** · [網站](https://chase5ws.com/os/stilldesk/) · [下載 0.1.0（.dmg）](https://github.com/chase5ws/stilldesk/releases/download/v0.1.0/BareDesk-0.1.0.dmg) · [技術文件](docs/TECHNICAL.zh-TW.md) · [更新紀錄](CHANGELOG.md) · [給 AI 代理](AGENTS.md) · 作者網站：https://chase5ws.com
 

@@ -4,7 +4,7 @@
 
 A clean desktop, a better Dock and notifications where you want them, on every Mac display. Menu bar app and CLI, free and open source.
 
-![Swift](https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white) ![macOS](https://img.shields.io/badge/macOS-15%2B-000000?logo=apple&logoColor=white) [![CI](https://github.com/chase5ws/stilldesk/actions/workflows/ci.yml/badge.svg)](https://github.com/chase5ws/stilldesk/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/chase5ws/stilldesk)](https://github.com/chase5ws/stilldesk/releases) ![Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen) ![License](https://img.shields.io/badge/license-MIT-blue)
+[![CI](https://github.com/chase5ws/stilldesk/actions/workflows/ci.yml/badge.svg)](https://github.com/chase5ws/stilldesk/actions/workflows/ci.yml) ![Swift](https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white) ![Platform](https://img.shields.io/badge/platform-macOS%2015%2B-555555) ![License](https://img.shields.io/badge/license-MIT-blue)
 
 **English** · [繁體中文](README.zh-TW.md) · [Website](https://chase5ws.com/os/stilldesk/) · [Download 0.1.0 (.dmg)](https://github.com/chase5ws/stilldesk/releases/download/v0.1.0/BareDesk-0.1.0.dmg) · [Technical reference](docs/TECHNICAL.md) · [Changelog](CHANGELOG.md) · [For AI agents](AGENTS.md) · Author: https://chase5ws.com
 
